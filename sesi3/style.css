@@ -1,3 +1,13 @@
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('assets/Plus_Jakarta_Sans/PlusJakartaSans-VariableFont_wght.ttf') format('truetype');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+
 :root { --tinta: #172554; --biru: #1d4ed8; --aksen: #2563eb; }
 html { scroll-behavior: smooth; }
 body { font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; background: #f6f7fd; color: var(--tinta); overflow-x: hidden; }
@@ -6,8 +16,19 @@ section { padding: 90px 0; scroll-margin-top: 40px; }
 #progres { position: fixed; top: 0; left: 0; height: 4px; width: 0; background: var(--aksen); z-index: 1040; }
 
 /* Menu melayang */
-.navbar { padding-top: 14px; }
-.kapsul { background: rgba(255,255,255,.85); backdrop-filter: blur(12px); border-radius: 28px; padding: 8px 22px; box-shadow: 0 8px 30px rgba(23,37,84,.1); }
+.navbar { padding-top: 20px; }
+.kapsul { background: rgba(255,255,255,.85); backdrop-filter: blur(12px); border-radius: 28px; padding: 8px 22px; box-shadow: 0 8px 30px rgba(23,37,84,.1); min-height: 50px;}
+.logo-menembus {
+  position: absolute;
+  left: 24px;
+  top: -11px; /* Mengunci posisi logo menembus batas atas & bawah kapsul (aman saat menu mobile dibuka) */
+  z-index: 10;
+}
+.logo-menembus img {
+  height: 72px; /* Lebih besar dari tinggi kapsul (50px) sehingga otomatis keluar atas & bawah */
+  width: auto;
+  display: block;
+}
 .nav-link { font-weight: 600; color: var(--tinta); }
 .navbar .nav-link:hover { color: var(--aksen); }
 
@@ -101,3 +122,33 @@ footer { background: var(--tinta); color: #a9abc7; }
 
 .pita-luar { overflow: hidden; padding: 20px 0; margin: -20px 0; }
 .gelap .btn-aksen, .gelap .btn-aksen:hover { background: #3b82f6; }
+
+#keAtas {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #3b82f6;
+  color: #fff;
+  font-size: 2rem;
+  line-height: 1;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, .4);
+  z-index: 1030;
+  opacity: 0;
+  visibility: hidden;
+  transition: .3s;
+}
+#keAtas.muncul-tombol {
+  opacity: 1;
+  visibility: visible;
+}
+#keAtas:hover {
+  color: #fff;
+  translate: 0 -5px;
+}
+footer { padding-bottom: 80px !important; }

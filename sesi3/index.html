@@ -3,141 +3,57 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Profile Biodata - Jamil Maulana Malik</title>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-:root { --tinta: #172554; --biru: #1d4ed8; --aksen: #2563eb; }
-html { scroll-behavior: smooth; }
-body { font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; background: #f6f7fd; color: var(--tinta); overflow-x: hidden; }
-section { padding: 90px 0; scroll-margin-top: 40px; }
-.text-aksen { color: var(--aksen); }
-#progres { position: fixed; top: 0; left: 0; height: 4px; width: 0; background: var(--aksen); z-index: 1040; }
-
-/* Menu melayang */
-.navbar { padding-top: 14px; }
-.kapsul { background: rgba(255,255,255,.85); backdrop-filter: blur(12px); border-radius: 28px; padding: 8px 22px; box-shadow: 0 8px 30px rgba(23,37,84,.1); }
-.nav-link { font-weight: 600; color: var(--tinta); }
-.navbar .nav-link:hover { color: var(--aksen); }
-
-/* Hero */
-.hero { padding: 140px 0 90px; min-height: 100vh; display: flex; align-items: center;
-  background: radial-gradient(circle at 85% 30%, #dfe3ff, transparent 45%), radial-gradient(circle at 5% 90%, #dbeafe, transparent 40%); }
-.hero h1 { font-size: clamp(3rem, 8vw, 6rem); font-weight: 800; line-height: 1; letter-spacing: -2px; }
-.hero h1 span { display: block; }
-.hero h1 .geser { padding-left: .6em; color: var(--biru); }
-.btn { border-radius: 50px; padding: 12px 28px; font-weight: 600; transition: transform .25s, box-shadow .25s; }
-.btn:hover { transform: translateY(-3px); }
-.btn-aksen, .btn-aksen:hover { background: var(--aksen); color: #fff; box-shadow: 0 10px 22px rgba(37,99,235,.35); }
-.btn-garis, .btn-garis:hover { border: 2px solid var(--tinta); color: var(--tinta); }
-
-/* Foto bentuk organik */
-.bingkai { position: relative; max-width: 380px; margin: auto; }
-.bingkai img { width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--biru); border-radius: 58% 42% 45% 55% / 50% 55% 45% 50%;
-  box-shadow: 0 25px 50px rgba(29,78,216,.28); animation: bentuk 9s ease-in-out infinite; }
-.stiker { position: absolute; background: #fff; border-radius: 50px; padding: 9px 18px; font-weight: 800; box-shadow: 0 10px 25px rgba(23,37,84,.15); animation: melayang 3.5s ease-in-out infinite; }
-.stiker i { color: var(--aksen); }
-.s1 { top: 12%; left: -10px; rotate: -8deg; }
-.s2 { bottom: 10%; right: -8px; rotate: 7deg; animation-delay: -1.7s; }
-
-/* Pita berjalan */
-.pita { background: var(--tinta); color: #fff; overflow: hidden; rotate: -2deg; width: 104%; margin-left: -2%; padding: 16px 0; }
-.pita div { display: flex; gap: 32px; width: max-content; animation: jalan 30s linear infinite; font-weight: 800; font-size: 1.3rem; }
-.pita i { color: var(--aksen); }
-
-.kepala { text-align: center; margin-bottom: 50px; }
-.kepala h2 { font-size: 2.6rem; font-weight: 800; }
-.kepala p { color: #6b6e8a; }
-
-/* Biodata tanpa kotak */
-.info > i { font-size: 2.4rem; color: var(--aksen); transition: transform .3s; }
-.info:hover > i { transform: scale(1.2) rotate(-10deg); }
-
-/* Skill */
-.nav-underline .nav-link { padding-inline: 40px; }
-.skill { text-align: center; }
-.skill i { display: block; font-size: 3.6rem; transition: transform .3s; }
-.skill span { font-weight: 600; font-size: .9rem; }
-.skill:hover i { transform: translateY(-10px) rotate(6deg); }
-
-/* Portfolio */
-.filter button { border: 0; background: #fff; border-radius: 50px; padding: 8px 22px; font-weight: 600; }
-.filter button.aktif { background: var(--aksen); color: #fff; }
-.karya { border: 0; background: none; padding: 0; width: 100%; text-align: left; color: inherit; }
-.gambar { display: block; position: relative; overflow: hidden; border-radius: 28px; aspect-ratio: 4 / 5; background: #dfe3ff; }
-.gambar img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
-.intip { position: absolute; inset: auto 16px 16px; background: #fff; border-radius: 50px; padding: 10px; text-align: center; font-weight: 600; transform: translateY(80px); transition: transform .35s; }
-.karya:hover img, .karya:focus-visible img { transform: scale(1.1); }
-.karya:hover .intip, .karya:focus-visible .intip { transform: none; }
-
-/* Kontak */
-.gelap { background: var(--tinta); color: #fff; border-radius: 48px 48px 0 0; }
-.gelap .form-control { background: rgba(255,255,255,.08); border: 0; color: #fff; border-radius: 16px; padding: 13px 18px; }
-.gelap .form-control::placeholder { color: #a9abc7; }
-footer { background: var(--tinta); color: #a9abc7; }
-
-.sosmed a { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-size: 1.3rem; background: #fff; color: var(--tinta); box-shadow: 0 6px 16px rgba(23,37,84,.14); transition: .25s; }
-.sosmed a:hover { background: var(--aksen); color: #fff; transform: translateY(-6px) rotate(10deg); }
-
-/* Popup modal */
-.modal-content { border: 0; border-radius: 28px; color: var(--tinta); }
-.modal.fade .modal-dialog { transform: scale(.6) rotate(-4deg); transition: transform .4s cubic-bezier(.34,1.56,.64,1); }
-.modal.show .modal-dialog { transform: none; }
-
-/* Animasi */
-@keyframes bentuk { 50% { border-radius: 42% 58% 60% 40% / 45% 40% 60% 55%; } }
-@keyframes melayang { 50% { transform: translateY(-14px); } }
-@keyframes jalan { to { transform: translateX(-50%); } }
-@keyframes naik { from { opacity: 0; transform: translateY(35px); } }
-@keyframes lambai { 25% { rotate: 18deg; } 75% { rotate: -10deg; } }
-.lambai { display: inline-block; animation: lambai 1.5s ease-in-out infinite; }
-.masuk > * { animation: naik .8s ease both; }
-.masuk > :nth-child(2) { animation-delay: .1s; }
-.masuk > :nth-child(3) { animation-delay: .2s; }
-.masuk > :nth-child(4) { animation-delay: .3s; }
-.masuk > :nth-child(5) { animation-delay: .4s; }
-.animasi .muncul { opacity: 0; translate: 0 45px; transition: opacity .7s, translate .7s; }
-.animasi .muncul.tampil { opacity: 1; translate: 0; }
-
-@media (max-width: 991px) {
-  .hero .bingkai { max-width: 300px; }
-  section { padding: 65px 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-}
-
-.pita-luar { overflow: hidden; padding: 20px 0; margin: -20px 0; }
-.gelap .btn-aksen, .gelap .btn-aksen:hover { background: #3b82f6; }
-</style>
+<title>Portfolio - Jamil Maulana Malik</title>
+<link rel="icon" type="image/png" href="../assets/images/logo_j.png">
+<link href="../assets/bootstrap-5.3.9-dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="../assets/icons-1.13.2/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="../assets/node_modules/devicon/devicon.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div id="progres"></div>
 
-<nav class="navbar navbar-expand-lg fixed-top"><div class="container kapsul">
-  <a class="navbar-brand fw-bold" href="#home">Jamil<span class="text-aksen">.</span></a>
-  <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Buka menu"><span class="navbar-toggler-icon"></span></button>
-  <div class="collapse navbar-collapse" id="menu"><ul class="navbar-nav ms-auto gap-lg-2"><li class="nav-item"><a class="nav-link" href="#home">Home</a></li><li class="nav-item"><a class="nav-link" href="#biodata">Tentang</a></li><li class="nav-item"><a class="nav-link" href="#skill">Skill</a></li><li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li><li class="nav-item"><a class="nav-link" href="#kontak">Kontak</a></li></ul></div>
-</div></nav>
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container kapsul position-relative">
+    <a class="navbar-brand py-0 m-0 logo-menembus" href="#home">
+      <img src="../assets/images/logo_J_utama.png" alt="Logo Jamil">
+    </a>
+
+    <button class="navbar-toggler border-0 ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Buka menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto gap-lg-2">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#biodata">Tentang</a></li>
+        <li class="nav-item"><a class="nav-link" href="#skill">Skill</a></li>
+        <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
+        <li class="nav-item"><a class="nav-link" href="#kontak">Kontak</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
 
 <header id="home" class="hero"><div class="container"><div class="row align-items-center gy-5 gx-lg-5">
   <div class="col-lg-7 masuk text-center text-lg-start">
     <p class="fs-5 fw-semibold mb-2">Halo, saya <span class="text-aksen">Jamil Maulana Malik</span> <span class="lambai">👋</span></p>
-    <h1><span>Web</span><span class="geser">Enthusiast</span></h1>
+    <h1><span>Fullstack</span><span class="geser">Web Web</span></h1>
     <p class="text-secondary my-4">Saya adalah seorang pegawai swasta di bagian administrasi yang memiliki ketertarikan pada teknologi, pengembangan website, dan desain digital. Melalui website ini, saya ingin memperkenalkan diri serta menampilkan beberapa proyek yang pernah saya kerjakan.</p>
     <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start mb-4">
       <a href="#portfolio" class="btn btn-aksen">Lihat Portfolio</a>
       <button type="button" class="btn btn-garis" data-bs-toggle="modal" data-bs-target="#mKontak">Hubungi Saya</button>
     </div>
-    <div class="d-flex justify-content-center justify-content-lg-start"><div class="sosmed d-flex gap-3"><a href="https://wa.me/628xxxxxxxxxx" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a><a href="https://github.com/username" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a><a href="https://www.linkedin.com/in/username" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a></div></div>
+    <div class="d-flex justify-content-center justify-content-lg-start"><div class="sosmed d-flex gap-3">
+      <a href="https://wa.me/628xxxxxxxxxx" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+      <a href="https://github.com/username" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
+      <a href="https://www.linkedin.com/in/jamil-maulana-29013b154/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a></div></div>
   </div>
   <div class="col-lg-5"><div class="bingkai">
-    <img src="../images/profil.jpg" alt="Foto profil Jamil Maulana Malik">
+    <img src="../assets/images/profil.jpg" alt="Foto profil Jamil Maulana Malik">
     <span class="stiker s1"><i class="bi bi-code-slash"></i> Coding</span>
-    <span class="stiker s2"><i class="bi bi-palette-fill"></i> Desain</span>
+    <span class="stiker s2"><i class="bi bi-palette-fill"></i> UI/UX Design</span>
   </div></div>
 </div></div></header>
 
@@ -168,19 +84,19 @@ footer { background: var(--tinta); color: #a9abc7; }
   <div class="row g-4">
 <div class="col-md-6 col-lg-4 proyek muncul" data-kat="web">
   <button type="button" class="karya" data-bs-toggle="modal" data-bs-target="#m1">
-    <span class="gambar"><img src="../images/project_1.jpg" alt="Gambar proyek 1"><span class="intip"><i class="bi bi-arrows-angle-expand"></i> Lihat detail</span></span>
+    <span class="gambar"><img src="../assets/images/project_1.jpg" alt="Gambar proyek 1"><span class="intip"><i class="bi bi-arrows-angle-expand"></i> Lihat detail</span></span>
     <span class="d-block small text-aksen fw-semibold mt-3">HTML, CSS, Bootstrap</span><span class="d-block h5 fw-bold">Website Personal</span>
   </button>
 </div>
 <div class="col-md-6 col-lg-4 proyek muncul" data-kat="desain">
   <button type="button" class="karya" data-bs-toggle="modal" data-bs-target="#m2">
-    <span class="gambar"><img src="../images/project_2.jpg" alt="Gambar proyek 2"><span class="intip"><i class="bi bi-arrows-angle-expand"></i> Lihat detail</span></span>
+    <span class="gambar"><img src="../assets/images/project_2.jpg" alt="Gambar proyek 2"><span class="intip"><i class="bi bi-arrows-angle-expand"></i> Lihat detail</span></span>
     <span class="d-block small text-aksen fw-semibold mt-3">Web Design</span><span class="d-block h5 fw-bold">Dashboard Aplikasi</span>
   </button>
 </div>
 <div class="col-md-6 col-lg-4 proyek muncul" data-kat="web">
   <button type="button" class="karya" data-bs-toggle="modal" data-bs-target="#m3">
-    <span class="gambar"><img src="../images/project_3.jpg" alt="Gambar proyek 3"><span class="intip"><i class="bi bi-arrows-angle-expand"></i> Lihat detail</span></span>
+    <span class="gambar"><img src="../assets/images/project_3.jpg" alt="Gambar proyek 3"><span class="intip"><i class="bi bi-arrows-angle-expand"></i> Lihat detail</span></span>
     <span class="d-block small text-aksen fw-semibold mt-3">Web Development</span><span class="d-block h5 fw-bold">Aplikasi Informasi</span>
   </button>
 </div></div>
@@ -216,7 +132,11 @@ footer { background: var(--tinta); color: #a9abc7; }
   <div class="modal-body pt-0"><img src="../images/project_3.jpg" class="img-fluid rounded-4 mb-3" alt="Gambar proyek 3"><p>Rancangan aplikasi informasi dengan tampilan sederhana dan mudah dipahami.</p><span class="badge rounded-pill text-bg-primary">Web Development</span></div>
 </div></div></div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<a href="#home" id="keAtas" aria-label="Kembali ke atas">
+  <i class="bi bi-house-up-fill"></i>
+</a>
+
+<script src="../assets/bootstrap-5.3.9-dist/js/bootstrap.bundle.min.js"></script>
 <script>
 const menu = document.getElementById('menu');
 menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
@@ -250,6 +170,10 @@ if ('IntersectionObserver' in window) {
   }), { threshold: 0.1 });
   document.querySelectorAll('.muncul').forEach(el => io.observe(el));
 }
+
+addEventListener('scroll', () => {
+  document.getElementById('keAtas').classList.toggle('muncul-tombol', scrollY > 400);
+});
 </script>
 </body>
 </html>
