@@ -1,5 +1,3 @@
-
-// 50 data produk. Ganti URL gambar dan informasi sesuai kebutuhan.
 const products = [
   {id:1,name:"Laptop Pro 14",description:"Laptop ringan untuk produktivitas, pekerjaan, dan aktivitas kreatif.",category:"Elektronik",image:"https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80",price:14500000},
   {id:2,name:"Smartphone Nova",description:"Ponsel dengan layar jernih dan performa responsif untuk sehari-hari.",category:"Elektronik",image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80",price:5200000},
@@ -53,260 +51,82 @@ const products = [
   {id:50,name:"Tas Olahraga",description:"Tas lapang untuk membawa pakaian dan perlengkapan olahraga.",category:"Olahraga",image:"https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80",price:239000}
 ];
 
-const state = { page: 1, perPage: 12 };
-let cart = JSON.parse(localStorage.getItem("productCatalogCart") || "[]");
-
-function saveCart() {
-  localStorage.setItem("productCatalogCart", JSON.stringify(cart));
-  updateCartCount();
-}
-
-function updateCartCount() {
-  const count = cart.reduce((total, item) => total + item.quantity, 0);
-  document.getElementById("cartCount").textContent = count;
-}
-
-function addToCart(productId) {
-  const product = products.find(item => item.id === productId);
-  if (!product) return;
-  const existing = cart.find(item => item.id === productId);
-  if (existing) existing.quantity += 1;
-  else cart.push({ id: productId, quantity: 1 });
-  saveCart();
-  renderCart();
-}
-
-function changeQuantity(productId, change) {
-  const item = cart.find(row => row.id === productId);
-  if (!item) return;
-  item.quantity += change;
-  if (item.quantity <= 0) cart = cart.filter(row => row.id !== productId);
-  saveCart();
-  renderCart();
-  renderCheckoutSummary();
-}
-
-function removeFromCart(productId) {
-  cart = cart.filter(item => item.id !== productId);
-  saveCart();
-  renderCart();
-  renderCheckoutSummary();
-}
-
-function getCartDetails() {
-  return cart.map(item => {
-    const product = products.find(product => product.id === item.id);
-    return product ? { ...product, quantity: item.quantity, subtotal: product.price * item.quantity } : null;
-  }).filter(Boolean);
-}
-
-function getCartTotal() {
-  return getCartDetails().reduce((total, item) => total + item.subtotal, 0);
-}
-
-function renderCart() {
-  const cartItems = document.getElementById("cartItems");
-  const cartSummary = document.getElementById("cartSummary");
-  const details = getCartDetails();
-
-  if (!details.length) {
-    cartItems.innerHTML = '<div class="text-center py-5"><div class="display-5 mb-2">🛒</div><p class="text-secondary mb-0">Keranjang masih kosong.</p></div>';
-    cartSummary.innerHTML = "";
-    document.getElementById("checkoutButton").disabled = true;
-    return;
-  }
-
-  document.getElementById("checkoutButton").disabled = false;
-  cartItems.innerHTML = details.map(item => `
-    <div class="d-flex gap-3 align-items-center border-bottom py-3">
-      <img src="${item.image}" alt="${item.name}" class="rounded" style="width:76px;height:76px;object-fit:cover"
-           onerror="this.src='https://placehold.co/120x120?text=Product'">
-      <div class="flex-grow-1 min-width-0">
-        <div class="fw-semibold">${item.name}</div>
-        <div class="small text-secondary">${rupiah(item.price)} / item</div>
-        <div class="fw-semibold text-success">${rupiah(item.subtotal)}</div>
-      </div>
-      <div class="d-flex align-items-center gap-2">
-        <button class="btn btn-outline-secondary btn-sm" onclick="changeQuantity(${item.id}, -1)" aria-label="Kurangi jumlah">−</button>
-        <span class="fw-semibold">${item.quantity}</span>
-        <button class="btn btn-outline-secondary btn-sm" onclick="changeQuantity(${item.id}, 1)" aria-label="Tambah jumlah">+</button>
-      </div>
-      <button class="btn btn-outline-danger btn-sm" onclick="removeFromCart(${item.id})" aria-label="Hapus produk">×</button>
-    </div>
-  `).join("");
-
-  cartSummary.innerHTML = `
-    <div class="d-flex justify-content-between align-items-center">
-      <span class="fw-semibold">Total belanja</span>
-      <span class="fs-5 fw-bold text-success">${rupiah(getCartTotal())}</span>
-    </div>`;
-}
-
-function renderCheckoutSummary() {
-  const details = getCartDetails();
-  document.getElementById("checkoutItems").innerHTML = details.map(item => `
-    <div class="d-flex justify-content-between gap-3 py-2 small">
-      <span>${item.name} × ${item.quantity}</span>
-      <span class="text-nowrap">${rupiah(item.subtotal)}</span>
-    </div>
-  `).join("");
-  document.getElementById("checkoutTotal").innerHTML = `
-    <div class="d-flex justify-content-between fw-bold">
-      <span>Total pembayaran</span><span class="text-success">${rupiah(getCartTotal())}</span>
-    </div>`;
-}
-
-function openCheckout() {
-  if (!cart.length) return;
-  renderCheckoutSummary();
-  bootstrap.Modal.getOrCreateInstance(document.getElementById("cartModal")).hide();
-  bootstrap.Modal.getOrCreateInstance(document.getElementById("checkoutModal")).show();
-}
-const searchInput = document.getElementById("searchInput");
+// 1. Mengambil elemen HTML menggunakan DOM.
+const productList = document.getElementById("productList");
 const categoryFilter = document.getElementById("categoryFilter");
-const sortSelect = document.getElementById("sortSelect");
-const perPageSelect = document.getElementById("perPageSelect");
-const productGrid = document.getElementById("productGrid");
-const pagination = document.getElementById("pagination");
+const searchInput = document.getElementById("searchInput");
 const resultInfo = document.getElementById("resultInfo");
 
-const rupiah = value => new Intl.NumberFormat("id-ID", {
-  style: "currency", currency: "IDR", maximumFractionDigits: 0
-}).format(value);
+// 2. Function untuk format harga Rupiah.
+function formatRupiah(harga) {
+  return "Rp " + harga.toLocaleString("id-ID");
+}
 
-function populateCategories() {
-  [...new Set(products.map(product => product.category))].sort().forEach(category => {
+// 3. Mengisi pilihan kategori dari array produk.
+function tampilkanKategori() {
+  const daftarKategori = [];
+
+  products.forEach(function(product) {
+    if (!daftarKategori.includes(product.category)) {
+      daftarKategori.push(product.category);
+    }
+  });
+
+  daftarKategori.forEach(function(kategori) {
     const option = document.createElement("option");
-    option.value = category;
-    option.textContent = category;
+    option.value = kategori;
+    option.textContent = kategori;
     categoryFilter.appendChild(option);
   });
 }
 
-function getFilteredProducts() {
-  const keyword = searchInput.value.trim().toLowerCase();
-  const category = categoryFilter.value;
-  const sort = sortSelect.value;
+// 4. Menampilkan produk menggunakan looping forEach.
+function tampilkanProduk(dataProduk) {
+  productList.innerHTML = "";
+  resultInfo.textContent = "Menampilkan " + dataProduk.length + " produk";
 
-  let result = products.filter(product => {
-    const matchesKeyword = product.name.toLowerCase().includes(keyword) ||
-      product.description.toLowerCase().includes(keyword);
-    const matchesCategory = !category || product.category === category;
-    return matchesKeyword && matchesCategory;
+  if (dataProduk.length === 0) {
+    productList.innerHTML = '<div class="col-12"><p class="alert alert-warning">Produk tidak ditemukan.</p></div>';
+    return;
+  }
+
+  dataProduk.forEach(function(product) {
+    productList.innerHTML += `
+      <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+        <div class="card product-card shadow-sm">
+          <img src="${product.image}" class="product-image" alt="${product.name}"
+               onerror="this.src='https://placehold.co/600x400?text=Gambar+Produk'">
+          <div class="card-body">
+            <span class="badge text-bg-light mb-2">${product.category}</span>
+            <h2 class="h5">${product.name}</h2>
+            <p class="text-secondary small">${product.description}</p>
+            <p class="product-price mb-0">${formatRupiah(product.price)}</p>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+}
+
+// 5. Filter berdasarkan kategori dan pencarian nama produk.
+function filterProduk() {
+  const kategoriDipilih = categoryFilter.value;
+  const kataKunci = searchInput.value.toLowerCase();
+
+  const hasilFilter = products.filter(function(product) {
+    const cocokKategori =
+      kategoriDipilih === "Semua" || product.category === kategoriDipilih;
+    const cocokNama = product.name.toLowerCase().includes(kataKunci);
+    return cocokKategori && cocokNama;
   });
 
-  if (sort === "low") result.sort((a, b) => a.price - b.price);
-  if (sort === "high") result.sort((a, b) => b.price - a.price);
-  return result;
+  tampilkanProduk(hasilFilter);
 }
 
-function renderProducts() {
-  const filtered = getFilteredProducts();
-  const totalPages = Math.max(1, Math.ceil(filtered.length / state.perPage));
-  state.page = Math.min(state.page, totalPages);
-  const start = (state.page - 1) * state.perPage;
-  const visible = filtered.slice(start, start + state.perPage);
+// 6. Event DOM: jalankan filter saat kategori atau input pencarian berubah.
+categoryFilter.addEventListener("change", filterProduk);
+searchInput.addEventListener("input", filterProduk);
 
-  resultInfo.textContent = filtered.length
-    ? `Menampilkan ${start + 1}–${Math.min(start + state.perPage, filtered.length)} dari ${filtered.length} produk`
-    : "Tidak ada produk yang cocok dengan pencarian.";
-
-  productGrid.innerHTML = visible.map(product => `
-    <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
-      <article class="card product-card shadow-sm">
-        <img src="${product.image}" class="product-image" alt="${product.name}"
-             loading="lazy" onerror="this.src='https://placehold.co/600x400?text=Product+Image'">
-        <div class="card-body d-flex flex-column">
-          <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-            <h2 class="h6 fw-bold mb-0">${product.name}</h2>
-            <span class="badge text-bg-light">${product.category}</span>
-          </div>
-          <p class="description small text-secondary">${product.description}</p>
-          <div class="mt-auto price mb-3">${rupiah(product.price)}</div>
-          <button class="btn btn-primary w-100" type="button"
-                  onclick="addToCart(${product.id})">
-            + Masukkan Keranjang
-          </button>
-        </div>
-      </article>
-    </div>
-  `).join("");
-
-  renderPagination(totalPages);
-}
-
-function renderPagination(totalPages) {
-  pagination.innerHTML = "";
-  if (totalPages <= 1) return;
-
-  const addItem = (label, page, disabled = false, active = false) => {
-    const li = document.createElement("li");
-    li.className = `page-item${disabled ? " disabled" : ""}${active ? " active" : ""}`;
-    const button = document.createElement("button");
-    button.className = "page-link";
-    button.type = "button";
-    button.textContent = label;
-    button.disabled = disabled;
-    button.addEventListener("click", () => {
-      state.page = page;
-      renderProducts();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-    li.appendChild(button);
-    pagination.appendChild(li);
-  };
-
-  addItem("«", state.page - 1, state.page === 1);
-  for (let page = 1; page <= totalPages; page++) {
-    addItem(String(page), page, false, page === state.page);
-  }
-  addItem("»", state.page + 1, state.page === totalPages);
-}
-
-[searchInput, categoryFilter, sortSelect].forEach(element => {
-  element.addEventListener("input", () => { state.page = 1; renderProducts(); });
-});
-perPageSelect.addEventListener("change", () => {
-  state.perPage = Number(perPageSelect.value);
-  state.page = 1;
-  renderProducts();
-});
-document.getElementById("resetButton").addEventListener("click", () => {
-  searchInput.value = "";
-  categoryFilter.value = "";
-  sortSelect.value = "default";
-  state.page = 1;
-  renderProducts();
-});
-
-document.getElementById("checkoutForm").addEventListener("submit", event => {
-  event.preventDefault();
-  if (!cart.length) return;
-
-  const customerName = document.getElementById("customerName").value.trim();
-  const orderTotal = getCartTotal();
-  const orderLines = getCartDetails().map(item =>
-    `<li>${item.name} × ${item.quantity} — ${rupiah(item.subtotal)}</li>`
-  ).join("");
-
-  document.getElementById("orderSuccessBody").innerHTML = `
-    <p>Terima kasih, <strong>${customerName.replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]))}</strong>.</p>
-    <p>Ringkasan pesanan demo:</p>
-    <ul>${orderLines}</ul>
-    <p class="fw-bold">Total: ${rupiah(orderTotal)}</p>
-    <p class="small text-secondary mb-0">Tidak ada transaksi nyata yang diproses.</p>
-  `;
-
-  cart = [];
-  saveCart();
-  renderCart();
-  document.getElementById("checkoutForm").reset();
-  bootstrap.Modal.getOrCreateInstance(document.getElementById("checkoutModal")).hide();
-  bootstrap.Modal.getOrCreateInstance(document.getElementById("orderSuccessModal")).show();
-});
-
-document.getElementById("cartModal").addEventListener("shown.bs.modal", renderCart);
-populateCategories();
-renderProducts();
-updateCartCount();
-renderCart();
+// 7. Jalankan saat halaman pertama kali dibuka.
+tampilkanKategori();
+tampilkanProduk(products);
