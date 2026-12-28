@@ -24,7 +24,7 @@
                     <div class="card-body">
 
                         <!-- Form dikirim ke product_input_form_process.php -->
-                        <form id="formProduk" method="POST" action="product_input_form_process.php" novalidate>
+                        <form id="formProduk" method="POST" action="proses_data_form_produk.php"  enctype="multipart/form-data" novalidate>
 
                             <div class="mb-3">
                                 <label for="name" class="form-label">Name (Nama Produk)</label>

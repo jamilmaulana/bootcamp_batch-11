@@ -18,7 +18,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $priceInput = isset($_POST['price']) ? trim($_POST['price']) : "";
     $quantityInput = isset($_POST['quantity']) ? trim($_POST['quantity']) : "";
     $categoryInput = isset($_POST['category_id']) ? trim($_POST['category_id']) : "";
-     if (isset($_FILES['image']) && $_FILES['image']['error'] == UPLOAD_ERR_OK) {
+
+    // Ambil data file gambar dari $_FILES
+    if (isset($_FILES['image']) && $_FILES['image']['error'] == UPLOAD_ERR_OK) {
         $namaFile = trim($_FILES['image']['name']);
         $ekstensi = strtolower(pathinfo($namaFile, PATHINFO_EXTENSION));
         $ekstensiDiizinkan = ['jpg', 'jpeg', 'png', 'webp'];
@@ -28,6 +30,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         } else {
             $errors[] = "Format gambar tidak valid. Hanya file jpg, jpeg, png, dan webp yang diperbolehkan.";
         }
+    } elseif (isset($_FILES['image']) && ($_FILES['image']['error'] == UPLOAD_ERR_INI_SIZE || $_FILES['image']['error'] == UPLOAD_ERR_FORM_SIZE)) {
+        $errors[] = "Ukuran file gambar terlalu besar (melebihi batas server).";
+    } else {
+        $errors[] = "File gambar (image) wajib diupload.";
     }
 
     // 3. Validasi Sederhana (memastikan data tidak kosong)
@@ -36,9 +42,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
     if (empty($description)) {
         $errors[] = "Deskripsi (description) tidak boleh kosong.";
-    }
-    if (empty($image) && (!isset($_FILES['image']) || $_FILES['image']['error'] != UPLOAD_ERR_OK)) {
-        $errors[] = "File gambar (image) wajib diupload.";
     }
     if (empty($priceInput) || !is_numeric($priceInput) || $priceInput <= 0) {
         $errors[] = "Harga (price) harus diisi angka lebih dari 0.";
@@ -93,72 +96,25 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <body>
 
     <div class="container mt-5">
-        <div class="row justify-content-center">
-            <div class="col-md-7 col-sm-12">
-
-                <?php if (!empty($errors)): ?>
-                    <!-- Tampilan Jika Validasi Gagal -->
-                    <div class="card shadow-sm border-danger">
-                        <div class="card-header bg-danger text-white">
-                            <h5 class="mb-0">Validasi Gagal</h5>
-                        </div>
-                        <div class="card-body">
-                            <p>Data tidak dapat diproses karena alasan berikut:</p>
-                            <ul>
-                                <?php foreach ($errors as $error): ?>
-                                    <li><?php echo htmlspecialchars($error); ?></li>
-                                <?php endforeach; ?>
-                            </ul>
-                            <a href="product_input_form.php" class="btn btn-secondary btn-mobile-full">Kembali ke Form</a>
-                        </div>
-                    </div>
-
-                <?php else: ?>
-                    <!-- Tampilan Jika Validasi Berhasil -->
-                    <div class="card shadow-sm border-success">
-                        <div class="card-header bg-success text-white">
-                            <h5 class="mb-0">Data Berhasil Diproses</h5>
-                        </div>
-                        <div class="card-body">
-                            <table class="table table-bordered mb-3">
-                                <tbody>
-                                    <tr>
-                                        <th width="35%">Name</th>
-                                        <td><?php echo htmlspecialchars($name); ?></td>
-                                    </tr>
-                                    <tr>
-                                        <th>Description</th>
-                                        <td><?php echo htmlspecialchars($description); ?></td>
-                                    </tr>
-                                    <tr>
-                                        <th>Image</th>
-                                        <td><?php echo htmlspecialchars($image); ?></td>
-                                    </tr>
-                                    <tr>
-                                        <th>Price</th>
-                                        <td>Rp <?php echo number_format($price, 2, ',', '.'); ?></td>
-                                    </tr>
-                                    <tr>
-                                        <th>Quantity</th>
-                                        <td><?php echo $quantity; ?></td>
-                                    </tr>
-                                    <tr>
-                                        <th>Category ID (If-Else)</th>
-                                        <td><?php echo $category_id . " (" . $kategoriNama . ")"; ?></td>
-                                    </tr>
-                                    <tr class="table-light">
-                                        <th>Total Nilai Stok (Operator)</th>
-                                        <td><strong>Rp <?php echo number_format($totalNilaiStok, 2, ',', '.'); ?></strong></td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                            <a href="product_input_form.php" class="btn btn-primary btn-mobile-full">Input Produk Lain</a>
-                        </div>
-                    </div>
-                <?php endif; ?>
-
-            </div>
-        </div>
+        <?php if (!empty($errors)): ?>
+            <h1 class="mb-3">Terjadi Kesalahan</h1>
+            <ul class="text-danger">
+                <?php foreach ($errors as $error): ?>
+                    <li><?php echo htmlspecialchars($error); ?></li>
+                <?php endforeach; ?>
+            </ul>
+            <a href="form_input_produk.php" class="btn btn-primary mt-2">Kembali</a>
+        <?php else: ?>
+            <h1 class="mb-3">Hasil Proses Data Produk</h1>
+            <p>Nama Produk: <?php echo htmlspecialchars($name); ?></p>
+            <p>Deskripsi: <?php echo htmlspecialchars($description); ?></p>
+            <p>Harga Satuan: Rp <?php echo number_format($price, 0, ',', '.'); ?></p>
+            <p>Kategori: <?php echo htmlspecialchars($kategoriNama); ?> (ID: <?php echo $category_id; ?>)</p>
+            <p>Stok (Quantity): <?php echo $quantity; ?></p>
+            <p>Total Nilai Stok: Rp <?php echo number_format($totalNilaiStok, 0, ',', '.'); ?></p>
+            <p>File Gambar: <?php echo htmlspecialchars($image); ?></p>
+            <a href="form_input_produk.php" class="btn btn-primary mt-2">Kembali</a>
+        <?php endif; ?>
     </div>
 
     <!-- Bootstrap 5 JS Bundle -->
