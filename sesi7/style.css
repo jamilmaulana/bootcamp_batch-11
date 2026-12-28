@@ -1,0 +1,37 @@
+body {
+  background-color: #f4f6f9;
+  font-family: Arial, sans-serif;
+  padding-bottom: 40px;
+}
+
+.card {
+  border-radius: 8px;
+}
+
+/* Aturan @media untuk Layar Tablet */
+@media (max-width: 992px) {
+  .container {
+    max-width: 95%;
+  }
+}
+
+/* Aturan @media untuk Layar HP / Mobile */
+@media (max-width: 576px) {
+  body {
+    font-size: 14px;
+  }
+
+  .navbar-brand {
+    font-size: 1.1rem;
+  }
+
+  .btn-mobile-full {
+    width: 100%;
+  }
+
+  .table th,
+  .table td {
+    padding: 0.5rem;
+    font-size: 0.85rem;
+  }
+}
